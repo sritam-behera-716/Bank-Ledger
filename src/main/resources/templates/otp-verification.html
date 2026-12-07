@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Verify Your Email - Bank Ledger</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 12px;
+            background-color: #f4f7fb;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5eaf0;
+        }
+
+        .header {
+            background-color: #102a43;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        .brand {
+            color: #34d399;
+        }
+
+        .tagline {
+            margin: 8px 0 0;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 35px 30px 20px;
+        }
+
+        .content h2 {
+            color: #102a43;
+            font-size: 22px;
+            margin: 0 0 15px;
+        }
+
+        .greeting,
+        .description,
+        .instruction {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .otp-section {
+            background-color: #f0fdf4;
+            border: 1px dashed #10b981;
+            border-radius: 10px;
+            margin: 25px 0;
+            padding: 22px 10px;
+            text-align: center;
+        }
+
+        .otp-label {
+            margin: 0 0 12px;
+            color: #475569;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .otp-code {
+            margin: 0;
+            color: #047857;
+            font-size: 34px;
+            letter-spacing: 10px;
+            font-weight: bold;
+        }
+
+        .expiry {
+            margin: 15px 0 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .security-notice {
+            background-color: #fff7ed;
+            border-left: 4px solid #f59e0b;
+            margin: 20px 0;
+            padding: 14px;
+        }
+
+        .security-title {
+            margin: 0 0 5px;
+            color: #9a3412;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .security-text {
+            margin: 0;
+            color: #9a3412;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .ignore-message {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            padding: 22px 20px;
+            border-top: 1px solid #e5eaf0;
+            text-align: center;
+        }
+
+        .footer-title {
+            margin: 0 0 8px;
+            color: #102a43;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .footer-text {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        @media screen and (max-width: 480px) {
+            .content {
+                padding: 25px 20px 15px;
+            }
+
+            .otp-code {
+                font-size: 28px;
+                letter-spacing: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>
+            Bank <span class="brand">Ledger</span>
+        </h1>
+
+        <p class="tagline">
+            Secure Banking. Smarter Management.
+        </p>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <h2>Verify Your Email Address</h2>
+
+        <p class="greeting">
+            Hello <strong th:text="${username}">User</strong>,
+        </p>
+
+        <p class="description">
+            Welcome to <strong>Bank Ledger!</strong>
+            We're excited to have you on board.
+            To complete your registration, please use
+            the One-Time Password (OTP) below to verify
+            your email address.
+        </p>
+
+        <!-- OTP Section -->
+        <div class="otp-section">
+
+            <p class="otp-label">
+                YOUR VERIFICATION CODE
+            </p>
+
+            <h1 class="otp-code" th:text="${otp}">
+                123456
+            </h1>
+
+            <p class="expiry">
+                This code expires in
+                <strong th:text="${expiryMinutes}">5</strong>
+                minutes.
+            </p>
+
+        </div>
+
+        <p class="instruction">
+            Enter this code on the Bank Ledger verification
+            page to activate your account.
+        </p>
+
+        <!-- Security Notice -->
+        <div class="security-notice">
+
+            <p class="security-title">
+                Security Notice
+            </p>
+
+            <p class="security-text">
+                Never share this OTP with anyone.
+                Bank Ledger will never ask you
+                for your verification code.
+            </p>
+
+        </div>
+
+        <p class="ignore-message">
+            If you didn't create a Bank Ledger account,
+            you can safely ignore this email.
+        </p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p class="footer-title">Bank Ledger</p>
+        <p class="footer-text">
+            This is an automated email. Please do not reply to this message.
+            <br>
+            &copy; 2026 Bank Ledger. All rights reserved.
+        </p>
+    </div>
+</div>
+</body>
+</html>
