@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationManager(authenticationManager)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/register", "/auth/verify-email", "/auth/login").permitAll()
+                        .requestMatchers("/","/health-check","/auth/register", "/auth/verify-email", "/auth/login").permitAll()
                         .requestMatchers("/system/**").hasRole("SYSTEM")
                         .anyRequest().authenticated()
                 );
