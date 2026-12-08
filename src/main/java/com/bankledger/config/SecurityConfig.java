@@ -44,9 +44,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationManager(authenticationManager)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/logout", "/account/**", "/transaction").authenticated()
-                        .requestMatchers("/system/transaction").hasRole("SYSTEM")
-                        .anyRequest().permitAll()
+                        .requestMatchers("/auth/register", "/auth/verify-email", "/auth/login").permitAll()
+                        .requestMatchers("/system/**").hasRole("SYSTEM")
+                        .anyRequest().authenticated()
                 );
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
