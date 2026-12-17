@@ -1,17 +1,16 @@
 package com.bankledger.user.entity;
 
+import com.bankledger.common.entity.BaseEntity;
 import lombok.Data;
-import org.springframework.data.annotation.CreatedDate;
+import lombok.EqualsAndHashCode;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.time.Instant;
-
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Document(collection = "users")
-public class User {
+public class User extends BaseEntity {
     @Id
     private String id;
     private String name;
@@ -20,8 +19,4 @@ public class User {
     private String password;
     private boolean emailVerified = false;
     private String role = "USER";
-    @CreatedDate
-    private Instant createdAt;
-    @LastModifiedDate
-    private Instant updatedAt;
 }

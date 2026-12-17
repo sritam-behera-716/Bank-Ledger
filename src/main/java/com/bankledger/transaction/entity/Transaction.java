@@ -1,20 +1,20 @@
 package com.bankledger.transaction.entity;
 
+import com.bankledger.common.entity.BaseEntity;
 import lombok.Data;
-import org.springframework.data.annotation.CreatedDate;
+import lombok.EqualsAndHashCode;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Document(collection = "transactions")
 @CompoundIndex(name = "fromAccount_idempotencyKey_unique", def = "{'fromAccount': 1, 'idempotencyKey': 1}", unique = true)
-public class Transaction {
+public class Transaction extends BaseEntity {
     @Id
     private String id;
     private String fromAccount;
@@ -23,9 +23,5 @@ public class Transaction {
     @Indexed(unique = true)
     private String idempotencyKey;
     private TransactionStatus status = TransactionStatus.PENDING;
-    @CreatedDate
-    private Instant createdAt;
-    @LastModifiedDate
-    private Instant updatedAt;
 }
 

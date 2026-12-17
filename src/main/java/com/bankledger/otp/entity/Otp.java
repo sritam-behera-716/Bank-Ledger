@@ -1,7 +1,8 @@
 package com.bankledger.otp.entity;
 
+import com.bankledger.common.entity.BaseEntity;
 import lombok.Data;
-import org.springframework.data.annotation.CreatedDate;
+import lombok.EqualsAndHashCode;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -9,8 +10,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Document(collection = "otps")
-public class Otp {
+public class Otp extends BaseEntity {
     @Id
     private String id;
     @Indexed(unique = true)
@@ -18,6 +20,4 @@ public class Otp {
     private String otpHash;
     @Indexed(expireAfter = "0s")
     private Instant expiredAt;
-    @CreatedDate
-    private Instant createdAt;
 }
